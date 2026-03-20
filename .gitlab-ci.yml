@@ -1,0 +1,34 @@
+stages:
+  - install
+  - lint
+  - test
+  - build
+  - audit
+
+install_dependencies:
+  stage: install
+  script:
+    - npm ci
+
+lint_code:
+  stage: lint
+  script:
+    - npm run lint
+
+run_tests:
+  stage: test
+  script:
+    - npm test
+
+build_app:
+  stage: build
+  script:
+    - npm run build
+  artifacts:
+    paths:
+      - dist/
+
+audit_dependencies:
+  stage: audit
+  script:
+    - npm audit --audit-level=high
